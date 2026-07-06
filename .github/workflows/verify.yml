@@ -1,0 +1,53 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+
+# Two independent gates:
+#   • Alloy  — every `check` in spec/metaxon.als must find no counterexample.
+#   • SPARK  — metaxon_validator + executor must stay fully proved (checks-as-errors).
+#              metaxon_core is reported but non-gating (42/44; closure-completeness is a known open lemma).
+
+jobs:
+  alloy:
+    name: Alloy · model-check design
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Fetch Alloy dist jar
+        run: |
+          mkdir -p .alloy
+          url=$(curl -fsSL https://api.github.com/repos/AlloyTools/org.alloytools.alloy/releases/latest \
+            | grep -oE '"browser_download_url": *"[^"]*\.dist\.jar"' \
+            | sed -E 's/.*"(https[^"]+)"/\1/' | head -1)
+          echo "Alloy jar: $url"
+          curl -fsSL -o .alloy/org.alloytools.alloy.dist.jar "$url"
+      - run: make fm
+
+  spark:
+    name: SPARK · prove implementation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Alire
+        run: |
+          url=$(curl -fsSL https://api.github.com/repos/alire-project/alire/releases/latest \
+            | grep -oE '"browser_download_url": *"[^"]*x86_64-linux\.zip"' \
+            | sed -E 's/.*"(https[^"]+)"/\1/' | head -1)
+          echo "alr: $url"
+          curl -fsSL -o alr.zip "$url"
+          unzip -q alr.zip -d alr
+          echo "$PWD/alr/bin" >> "$GITHUB_PATH"
+      - name: Deploy GNAT + gprbuild + GNATprove
+        run: |
+          alr -n toolchain --select gnat_native
+          alr -n toolchain --select gprbuild
+          alr -n install gnatprove
+          echo "$HOME/.alire/bin" >> "$GITHUB_PATH"
+          find "$HOME/.local/share/alire/toolchains" -type d -name bin >> "$GITHUB_PATH"
+      - run: make prove

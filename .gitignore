@@ -1,0 +1,12 @@
+# SPARK / GNAT build + proof artifacts
+spark-experiment/obj/
+spark-experiment/main
+*.ali
+*.o
+
+# Alloy jar (fetched by CI / `make fm`)
+.alloy/
+
+# Local toolchain downloads
+alr/
+*.zip

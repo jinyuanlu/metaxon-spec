@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you reference this work, please cite it as below."
+title: "Metaxon: bounded-cycle termination proofs for agent workflows"
+abstract: >-
+  A formal specification (Alloy) and machine-checked implementation proofs
+  (SPARK/GNATprove) of compile-time termination checking for agent-orchestration
+  workflows: bounded cycles in the call graph with statically verified fuel,
+  rejected before execution rather than caught at runtime. Includes a counterfactual
+  ledger grounded in a production validator and a comparison to contemporary
+  agent-graph verification work.
+type: software
+authors:
+  - given-names: "Jinyuan"
+    family-names: "Lu"
+license: Apache-2.0
+repository-code: "https://github.com/jinyuanlu/metaxon-spec"
+date-released: "2026-07-06"
+keywords:
+  - formal methods
+  - Alloy
+  - SPARK
+  - GNATprove
+  - termination analysis
+  - agent orchestration
+  - LLM agents
+  - verifiable AI infrastructure

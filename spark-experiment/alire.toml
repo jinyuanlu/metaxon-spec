@@ -1,0 +1,6 @@
+name = "metaxon_spark_experiment"
+description = "SPARK termination experiment for Metaxon (DSL validation + execution)"
+version = "0.1.0"
+licenses = "Apache-2.0"
+project-files = ["metaxon_spark_experiment.gpr"]
+executables = ["main"]
