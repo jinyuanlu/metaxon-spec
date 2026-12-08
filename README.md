@@ -104,3 +104,5 @@ pi-taskflow is a strict DAG that *bans* cycles. Full comparison in [`LEDGER.md`]
 
 Apache-2.0. Origin, authorship, and permission are recorded in [`NOTICE.md`](./NOTICE.md);
 this repository is citable via [`CITATION.cff`](./CITATION.cff).
+
+For checking plain-English properties on every pull request with property-based tests, Kani, Verus, and TLA+, see [proob](https://proob.ai) ([proob-ai/proob](https://github.com/proob-ai/proob)).
